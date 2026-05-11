@@ -38,4 +38,4 @@ Phase 1 has been completed! The app now has a solid, scalable structure and core
 - **Phase 5**: Real-time Chat.
 
 ---
-Built with ❤️ for Developers.
+Built with for Developers.

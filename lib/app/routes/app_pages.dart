@@ -8,7 +8,7 @@ import '../../modules/create_post/views/create_post_view.dart';
 part 'app_routes.dart';
 
 class AppPages {
-  static const INITIAL = Routes.login;
+  static const initial = Routes.login;
 
   static final routes = [
     GetPage(

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:get/get.dart';
 import '../../../core/constants/app_strings.dart';
+import '../../../app/routes/app_pages.dart';
 import '../controllers/auth_controller.dart';
 
 class LoginView extends GetView<AuthController> {
@@ -30,8 +31,8 @@ class LoginView extends GetView<AuthController> {
               const Text('Login Placeholder'),
               const SizedBox(height: 24),
               ElevatedButton(
-                onPressed: () => Get.offAllNamed(AppStrings.routeMainLayout),
-                child: const Text('Go to Main Layout (Debug)'),
+                onPressed: () => Get.offAllNamed(Routes.mainLayout),
+                child: const Text('Continue to App'),
               ),
             ],
           ),

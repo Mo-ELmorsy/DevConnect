@@ -32,7 +32,7 @@ class DevConnectApp extends StatelessWidget {
       title: AppStrings.appName,
       debugShowCheckedModeBanner: false,
       theme: AppTheme.darkTheme,
-      initialRoute: AppPages.INITIAL,
+      initialRoute: AppPages.initial,
       getPages: AppPages.routes,
       initialBinding: InitialBinding(),
       defaultTransition: Transition.fade,

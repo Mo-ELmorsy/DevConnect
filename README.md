@@ -1,46 +1,41 @@
-# DevConnect - Developer Social Network
+# DevConnect
 
-DevConnect is a production-ready Flutter social network for developers, featuring GitHub integration, real-time chat, and a rich feed with code snippets.
+A developer-focused social networking app built with Flutter, GetX, and Firebase.
 
-## Features
-- **GitHub OAuth Login**: Secure authentication with GitHub.
-- **Developer Profile**: Syncs bio, repos, and contributions from GitHub.
-- **Dynamic Feed**: Posts with code syntax highlighting and repository cards.
-- **Real-time Chat**: Direct messaging using Firebase Realtime Database.
-- **Contribution Graph**: Custom-painted GitHub-style activity tracker.
-- **Project Showcase**: Attach your GitHub repositories directly to posts.
+## 🚀 Current Status: Phase 1 (Foundation)
 
-## Tech Stack
-- **Frontend**: Flutter 3.x
-- **State Management**: GetX
-- **Backend**: Firebase (Auth, Firestore, RTDB, FCM)
-- **APIs**: GitHub REST API v3
-- **Styling**: GitHub-inspired Dark Theme
+Phase 1 has been completed! The app now has a solid, scalable structure and core UI components.
 
-## Setup Instructions
+### Features Implemented:
+- **Clean Architecture**: Organized folder structure for modules, core, data, and themes.
+- **State Management**: GetX integrated for routing and dependency injection.
+- **Theming**: Premium Dark Theme using Google Fonts (Inter & Outfit).
+- **Navigation**: `BottomNavigationBar` with `IndexedStack` for seamless screen switching.
+- **Routing**: Centralized GetX routing system.
+- **Firebase Setup**: Initialization logic ready in `main.dart`.
+- **UI Placeholders**: Home, Create Post, Profile, and Login screens.
 
-### 1. Firebase Setup
-1. Create a new Firebase project at [Firebase Console](https://console.firebase.google.com/).
-2. Add an Android/iOS app to your project.
-3. Download `google-services.json` (Android) or `GoogleService-Info.plist` (iOS) and place them in the respective directories (`android/app/` and `ios/Runner/`).
-4. Enable **GitHub** as an authentication provider in the Firebase Auth settings.
+## 🛠️ Tech Stack
+- **Flutter**: 3.x
+- **GetX**: State management, routing, and bindings.
+- **Firebase**: Core, Auth, Firestore (configured for future phases).
+- **Google Fonts**: Custom typography.
 
-### 2. GitHub OAuth Setup
-1. Go to your GitHub [Developer Settings](https://github.com/settings/developers).
-2. Create a new OAuth App.
-3. Set the Authorization callback URL to: `https://YOUR_FIREBASE_PROJECT_ID.firebaseapp.com/__/auth/handler` (copied from Firebase Console).
-4. Copy the `Client ID` and `Client Secret` into `lib/core/constants/app_constants.dart`.
+## 🏁 How to Run
+1.  Ensure you have Flutter installed (`flutter doctor`).
+2.  Clone the repository.
+3.  Run `flutter pub get`.
+4.  **Firebase Setup**: 
+    - Create a project on the [Firebase Console](https://console.firebase.google.com/).
+    - Add Android/iOS apps.
+    - Download `google-services.json` and `GoogleService-Info.plist` and place them in their respective directories.
+5.  Run the app: `flutter run`.
 
-### 3. Installation
-```bash
-flutter pub get
-flutter run
-```
+## 📈 Planned Features (Next Phases)
+- **Phase 2**: Firebase Authentication (Email/Password).
+- **Phase 3**: Firestore Integration (User profiles & Posts).
+- **Phase 4**: GitHub API Integration (Sync profile & stats).
+- **Phase 5**: Real-time Chat.
 
-## Architecture
-The app follows the **MVC (Model-View-Controller)** pattern enhanced with a **Service Layer** for decoupling business logic and API integrations.
-- **Services**: Handle all external communications (Firebase, GitHub API).
-- **Controllers**: Manage reactive state using GetX.
-- **Models**: Define data structures and Firestore serialization.
-- **Widgets**: Reusable UI components.
-"# DevConnect" 
+---
+Built with ❤️ for Developers.

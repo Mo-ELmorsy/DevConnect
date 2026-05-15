@@ -6,6 +6,8 @@ import '../../modules/home/views/home_view.dart';
 import '../../modules/profile/views/profile_view.dart';
 import '../../modules/create_post/views/create_post_view.dart';
 
+import '../../modules/chat/views/chat_view.dart';
+
 part 'app_routes.dart';
 
 class AppPages {
@@ -35,6 +37,10 @@ class AppPages {
     GetPage(
       name: Routes.createPost,
       page: () => const CreatePostView(),
+    ),
+    GetPage(
+      name: Routes.chat,
+      page: () => const ChatView(),
     ),
   ];
 }

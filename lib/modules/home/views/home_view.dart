@@ -3,6 +3,7 @@ import 'package:get/get.dart';
 import '../controllers/home_controller.dart';
 import 'package:timeago/timeago.dart' as timeago;
 import '../../../data/models/post_model.dart';
+import '../../chat/controllers/chat_controller.dart';
 import 'package:flutter_highlight/flutter_highlight.dart';
 import 'package:flutter_highlight/themes/dracula.dart';
 
@@ -130,7 +131,11 @@ class HomeView extends GetView<HomeController> {
                   post.type == 'question' ? Icons.question_answer_outlined : Icons.comment_outlined, 
                   '${post.type == 'question' ? post.answersCount : post.commentsCount}',
                 ),
-                _buildInteractionButton(Icons.bookmark_border, '${post.bookmarksCount}'),
+                _buildInteractionButton(Icons.chat_bubble_outline, 'Msg', onTap: () {
+                  if (post.authorId != Get.find<ChatController>().currentUserId) {
+                    Get.find<ChatController>().openChatWithUser(post.authorId);
+                  }
+                }),
                 _buildInteractionButton(Icons.share_outlined, ''),
               ],
             ),
@@ -274,9 +279,9 @@ class HomeView extends GetView<HomeController> {
     );
   }
 
-  Widget _buildInteractionButton(IconData icon, String label) {
+  Widget _buildInteractionButton(IconData icon, String label, {VoidCallback? onTap}) {
     return InkWell(
-      onTap: () {},
+      onTap: onTap ?? () {},
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
         child: Row(

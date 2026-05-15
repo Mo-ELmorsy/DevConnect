@@ -1,0 +1,24 @@
+{
+  "rules": {
+    "conversations": {
+      "$conversationId": {
+        ".read": "auth != null && data.child('participantIds').val().contains(auth.uid)",
+        ".write": "auth != null && (!data.exists() || data.child('participantIds').val().contains(auth.uid))"
+      }
+    },
+    "conversationMessages": {
+      "$conversationId": {
+        ".read": "auth != null && root.child('conversations').child($conversationId).child('participantIds').val().contains(auth.uid)",
+        "$messageId": {
+          ".write": "auth != null && root.child('conversations').child($conversationId).child('participantIds').val().contains(auth.uid) && newData.child('senderId').val() === auth.uid"
+        }
+      }
+    },
+    "userConversations": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid"
+      }
+    }
+  }
+}

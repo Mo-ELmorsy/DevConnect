@@ -7,4 +7,5 @@ abstract class Routes {
   static const home = '/home';
   static const profile = '/profile';
   static const createPost = '/create-post';
+  static const chat = '/chat';
 }

@@ -2,6 +2,8 @@ import 'package:get/get.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 import '../../../app/routes/app_pages.dart';
+import '../../../data/models/user_model.dart';
+import '../../../data/repositories/user_repository.dart';
 
 class AuthController extends GetxController {
   final FirebaseAuth _auth = FirebaseAuth.instance;
@@ -45,6 +47,17 @@ class AuthController extends GetxController {
         password: password
       );
       await userCredential.user?.updateDisplayName(name);
+
+      final userRepo = Get.find<UserRepository>();
+      final userModel = UserModel(
+        uid: userCredential.user!.uid,
+        displayName: name,
+        email: email,
+        createdAt: DateTime.now(),
+        updatedAt: DateTime.now(),
+      );
+      await userRepo.createUserProfile(userModel);
+
       // Optional: Refresh user so current user has the name immediately, though often not strictly necessary here
       await userCredential.user?.reload();
     } on FirebaseAuthException catch (e) {

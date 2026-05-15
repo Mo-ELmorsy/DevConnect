@@ -1,5 +1,6 @@
 import 'package:get/get.dart';
 import '../../modules/auth/views/login_view.dart';
+import '../../modules/auth/views/register_view.dart';
 import '../../modules/main_layout/views/main_layout_view.dart';
 import '../../modules/home/views/home_view.dart';
 import '../../modules/profile/views/profile_view.dart';
@@ -14,6 +15,10 @@ class AppPages {
     GetPage(
       name: Routes.login,
       page: () => const LoginView(),
+    ),
+    GetPage(
+      name: Routes.register,
+      page: () => const RegisterView(),
     ),
     GetPage(
       name: Routes.mainLayout,

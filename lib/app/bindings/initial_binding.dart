@@ -8,7 +8,7 @@ import '../../modules/main_layout/controllers/main_layout_controller.dart';
 class InitialBinding extends Bindings {
   @override
   void dependencies() {
-    Get.lazyPut<AuthController>(() => AuthController(), fenix: true);
+    Get.put<AuthController>(AuthController(), permanent: true);
     Get.lazyPut<MainLayoutController>(() => MainLayoutController(), fenix: true);
     Get.lazyPut<HomeController>(() => HomeController(), fenix: true);
     Get.lazyPut<CreatePostController>(() => CreatePostController(), fenix: true);
